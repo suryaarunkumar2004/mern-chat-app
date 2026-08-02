@@ -1,0 +1,9 @@
+{
+  "watch": ["server.js", "routes/", "controllers/", "models/", "config/", "middleware/"],
+  "ext": "js,json",
+  "ignore": ["node_modules/", ".env", "package.json", "package-lock.json", "uploads/", "public/"],
+  "delay": 500,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

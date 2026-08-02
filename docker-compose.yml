@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: nexuschat-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  redis:
+    image: redis:alpine
+    container_name: nexuschat-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  app:
+    build: .
+    container_name: nexuschat-app
+    restart: always
+    ports:
+      - "5001:5001"
+      - "5173:5173"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/chatapp
+      - REDIS_URL=redis://redis:6379
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - ./uploads:/app/server/uploads
+
+volumes:
+  mongodb_data:
